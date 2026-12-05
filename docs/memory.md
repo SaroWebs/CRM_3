@@ -1,0 +1,8 @@
+- [plan.md](plan.md) — Redesign plan with color palette specs, component specifications, navigation architecture, technical stack, and success metrics
+- [architecture.md](architecture.md) — System architecture with layered design, 13-component hierarchy, data flow, API endpoints, state management, performance considerations, and WCAG AA accessibility guidelines
+- [prd.md](prd.md) — Product Requirements Document with 14 user stories, 10 functional requirements, 6 non-functional requirements, full OKLCH color palettes (primary teal at 20%, secondary red at 10%, neutral 70%), component specifications with exact measurements for all 13 UI components, API endpoint definitions, success criteria across visual/functional/technical/accessibility categories, 8-week timeline with 7 milestones, and 7 open questions
+- [AGENTS.md](AGENTS.md) — Available agents and skills for the CRM Dashboard project
+- [CLAUDE.md](CLAUDE.md) — Project conventions, color scheme, development commands, key components, architecture, and accessibility guidelines
+- [SKILL.md](SKILL.md) — Available skills (graphify, dataviz, artifact-design, code-review, etc.) and their usage with project-specific integration notes
+- [DESIGN.md](DESIGN.md) — Full design specification with OKLCH color system, typography, spacing, component designs for all 13 UI components, dark mode, accessibility, responsive breakpoints, design tokens, icon system, and layout guidelines
+- [TASKS.md](TASKS.md) — CRM Dashboard Redesign task tracking with 4 phases (Planning & Design complete, Implementation pending, Testing & Refinement pending, Production Launch pending) and 28 trackable items

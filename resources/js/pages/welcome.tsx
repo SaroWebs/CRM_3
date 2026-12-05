@@ -102,9 +102,9 @@ export default function Welcome() {
                             Run projects, people, and operations in one place.
                         </h1>
                         <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-                            A unified workspace combining agile project tracking,
-                            HR & attendance, payroll, and client support — built
-                            for speed and clarity.
+                            A unified workspace combining agile project
+                            tracking, HR & attendance, payroll, and client
+                            support — built for speed and clarity.
                         </p>
                         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                             {auth.user ? (
@@ -122,11 +122,7 @@ export default function Welcome() {
                                             <ArrowRight className="ml-2 h-4 w-4" />
                                         </Link>
                                     </Button>
-                                    <Button
-                                        asChild
-                                        variant="outline"
-                                        size="lg"
-                                    >
+                                    <Button asChild variant="outline" size="lg">
                                         <Link href={register()}>
                                             Create Account
                                         </Link>

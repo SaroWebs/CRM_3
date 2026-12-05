@@ -13,17 +13,34 @@ interface PageProps {
 
 type ViewMode = 'board' | 'list';
 
-export default function ProjectShow({ project, tasks: initialTasks }: PageProps) {
+export default function ProjectShow({
+    project,
+    tasks: initialTasks,
+}: PageProps) {
     const [view, setView] = useState<ViewMode>('board');
     const [tasks, setTasks] = useState<Task[]>(initialTasks);
 
     const handleReorder = useCallback(
-        (taskId: number, statusId: number, prevRank: string | null, nextRank: string | null) => {
+        (
+            taskId: number,
+            statusId: number,
+            prevRank: string | null,
+            nextRank: string | null,
+        ) => {
             // Optimistic update
-            setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status_id: statusId } : t)));
+            setTasks((prev) =>
+                prev.map((t) =>
+                    t.id === taskId ? { ...t, status_id: statusId } : t,
+                ),
+            );
             router.post(
                 '/admin/tasks/reorder',
-                { task_id: taskId, status_id: statusId, prev_rank: prevRank, next_rank: nextRank },
+                {
+                    task_id: taskId,
+                    status_id: statusId,
+                    prev_rank: prevRank,
+                    next_rank: nextRank,
+                },
                 {
                     preserveState: true,
                     preserveScroll: true,
@@ -66,9 +83,14 @@ export default function ProjectShow({ project, tasks: initialTasks }: PageProps)
                 {/* Project Header */}
                 <div className="flex items-center justify-between border-b bg-background px-4 py-3">
                     <div className="flex items-center gap-3">
-                        <div className="h-4 w-4 rounded-full" style={{ backgroundColor: project.color }} />
-                        <h1 className="text-lg font-semibold">{project.name}</h1>
-                        <span className="rounded bg-muted px-2 py-0.5 text-xs capitalize text-muted-foreground">
+                        <div
+                            className="h-4 w-4 rounded-full"
+                            style={{ backgroundColor: project.color }}
+                        />
+                        <h1 className="text-lg font-semibold">
+                            {project.name}
+                        </h1>
+                        <span className="rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground capitalize">
                             {project.status.replace('_', ' ')}
                         </span>
                     </div>
@@ -100,7 +122,13 @@ export default function ProjectShow({ project, tasks: initialTasks }: PageProps)
                                 </button>
                             ))}
                         </div>
-                        <Button size="sm" onClick={() => project.statuses[0] && handleAddTask(project.statuses[0].id)}>
+                        <Button
+                            size="sm"
+                            onClick={() =>
+                                project.statuses[0] &&
+                                handleAddTask(project.statuses[0].id)
+                            }
+                        >
                             <Plus className="mr-1 h-3.5 w-3.5" /> Add Task
                         </Button>
                     </div>
@@ -132,29 +160,42 @@ export default function ProjectShow({ project, tasks: initialTasks }: PageProps)
                                     onClick={() => handleTaskClick(task)}
                                     className="grid w-full grid-cols-[1fr_140px_120px_100px_80px] gap-0 border-b px-4 py-2.5 text-left text-sm transition-colors last:border-0 hover:bg-muted/40"
                                 >
-                                    <span className="truncate font-medium">{task.title}</span>
-                                    <span className="text-xs text-muted-foreground">{task.assignee?.name ?? '—'}</span>
+                                    <span className="truncate font-medium">
+                                        {task.title}
+                                    </span>
+                                    <span className="text-xs text-muted-foreground">
+                                        {task.assignee?.name ?? '—'}
+                                    </span>
                                     <span>
                                         {task.status && (
                                             <span
                                                 className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs"
                                                 style={{
-                                                    backgroundColor: task.status.color + '22',
+                                                    backgroundColor:
+                                                        task.status.color +
+                                                        '22',
                                                     color: task.status.color,
                                                 }}
                                             >
                                                 <span
                                                     className="h-1.5 w-1.5 rounded-full"
-                                                    style={{ backgroundColor: task.status.color }}
+                                                    style={{
+                                                        backgroundColor:
+                                                            task.status.color,
+                                                    }}
                                                 />
                                                 {task.status.name}
                                             </span>
                                         )}
                                     </span>
-                                    <span className="text-xs capitalize text-muted-foreground">{task.priority}</span>
+                                    <span className="text-xs text-muted-foreground capitalize">
+                                        {task.priority}
+                                    </span>
                                     <span className="text-xs text-muted-foreground">
                                         {task.due_date
-                                            ? new Date(task.due_date).toLocaleDateString('en-US', {
+                                            ? new Date(
+                                                  task.due_date,
+                                              ).toLocaleDateString('en-US', {
                                                   month: 'short',
                                                   day: 'numeric',
                                               })
@@ -163,7 +204,9 @@ export default function ProjectShow({ project, tasks: initialTasks }: PageProps)
                                 </button>
                             ))}
                             {tasks.length === 0 && (
-                                <div className="py-12 text-center text-sm text-muted-foreground">No tasks yet.</div>
+                                <div className="py-12 text-center text-sm text-muted-foreground">
+                                    No tasks yet.
+                                </div>
                             )}
                         </div>
                     )}

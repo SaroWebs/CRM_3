@@ -1,8 +1,13 @@
-export type ProjectStatus = 'planning' | 'active' | 'on_hold' | 'completed' | 'cancelled';
-export type ProjectType   = 'scrum' | 'kanban' | 'work_management';
-export type TaskPriority  = 'urgent' | 'high' | 'medium' | 'low' | 'none';
-export type TaskType      = 'epic' | 'story' | 'task' | 'bug' | 'subtask';
-export type SprintStatus  = 'planning' | 'active' | 'completed';
+export type ProjectStatus =
+    | 'planning'
+    | 'active'
+    | 'on_hold'
+    | 'completed'
+    | 'cancelled';
+export type ProjectType = 'scrum' | 'kanban' | 'work_management';
+export type TaskPriority = 'urgent' | 'high' | 'medium' | 'low' | 'none';
+export type TaskType = 'epic' | 'story' | 'task' | 'bug' | 'subtask';
+export type SprintStatus = 'planning' | 'active' | 'completed';
 
 export interface User {
     id: number;

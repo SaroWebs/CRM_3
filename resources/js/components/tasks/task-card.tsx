@@ -11,7 +11,14 @@ interface TaskCardProps {
 }
 
 export function TaskCard({ task, onClick }: TaskCardProps) {
-    const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    const {
+        attributes,
+        listeners,
+        setNodeRef,
+        transform,
+        transition,
+        isDragging,
+    } = useSortable({
         id: task.id,
         data: { type: 'task', task },
     });
@@ -35,12 +42,16 @@ export function TaskCard({ task, onClick }: TaskCardProps) {
         >
             {/* Priority + Identifier */}
             <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="font-mono text-xs text-muted-foreground">{task.identifier}</span>
+                <span className="font-mono text-xs text-muted-foreground">
+                    {task.identifier}
+                </span>
                 <PriorityBadge priority={task.priority} />
             </div>
 
             {/* Title */}
-            <p className="mb-2 line-clamp-2 text-sm font-medium text-foreground">{task.title}</p>
+            <p className="mb-2 line-clamp-2 text-sm font-medium text-foreground">
+                {task.title}
+            </p>
 
             {/* Labels */}
             {task.labels.length > 0 && (
@@ -63,7 +74,10 @@ export function TaskCard({ task, onClick }: TaskCardProps) {
                     {task.due_date && (
                         <span className="flex items-center gap-0.5">
                             <Calendar className="h-3 w-3" />
-                            {new Date(task.due_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                            {new Date(task.due_date).toLocaleDateString(
+                                'en-US',
+                                { month: 'short', day: 'numeric' },
+                            )}
                         </span>
                     )}
                     {task.subtasks_count > 0 && (

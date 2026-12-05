@@ -23,7 +23,12 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import type { ProjectMember, Task, TaskPriority, TaskStatus } from '@/types/project';
+import type {
+    ProjectMember,
+    Task,
+    TaskPriority,
+    TaskStatus,
+} from '@/types/project';
 
 interface PageProps {
     task: Task;
@@ -31,7 +36,11 @@ interface PageProps {
     members: ProjectMember[];
 }
 
-export default function TaskShow({ task, statuses = [], members = [] }: PageProps) {
+export default function TaskShow({
+    task,
+    statuses = [],
+    members = [],
+}: PageProps) {
     const [isEditingTitle, setIsEditingTitle] = useState(false);
     const [title, setTitle] = useState(task.title);
     const [newSubtaskTitle, setNewSubtaskTitle] = useState('');
@@ -41,7 +50,9 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
     });
 
     // Check if there is an active running timer for current user
-    const activeTimeEntry = task.time_entries?.find((entry) => !entry.stopped_at);
+    const activeTimeEntry = task.time_entries?.find(
+        (entry) => !entry.stopped_at,
+    );
 
     const handleUpdateField = (field: string, value: any) => {
         router.patch(
@@ -141,17 +152,21 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
 
                     <div className="flex items-center gap-3">
                         <Button
-                            variant={activeTimeEntry ? 'destructive' : 'default'}
+                            variant={
+                                activeTimeEntry ? 'destructive' : 'default'
+                            }
                             size="sm"
                             onClick={handleToggleTimer}
                         >
                             {activeTimeEntry ? (
                                 <>
-                                    <Pause className="mr-1.5 h-4 w-4" /> Stop Timer
+                                    <Pause className="mr-1.5 h-4 w-4" /> Stop
+                                    Timer
                                 </>
                             ) : (
                                 <>
-                                    <Play className="mr-1.5 h-4 w-4" /> Track Time
+                                    <Play className="mr-1.5 h-4 w-4" /> Track
+                                    Time
                                 </>
                             )}
                         </Button>
@@ -168,9 +183,12 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                                 <div className="flex items-center gap-2">
                                     <Input
                                         value={title}
-                                        onChange={(e) => setTitle(e.target.value)}
+                                        onChange={(e) =>
+                                            setTitle(e.target.value)
+                                        }
                                         onKeyDown={(e) => {
-                                            if (e.key === 'Enter') handleTitleSave();
+                                            if (e.key === 'Enter')
+                                                handleTitleSave();
                                             if (e.key === 'Escape') {
                                                 setIsEditingTitle(false);
                                                 setTitle(task.title);
@@ -194,11 +212,12 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                             )}
 
                             <div className="rounded-lg border bg-card p-4">
-                                <Label className="text-xs font-semibold uppercase text-muted-foreground">
+                                <Label className="text-xs font-semibold text-muted-foreground uppercase">
                                     Description
                                 </Label>
-                                <p className="mt-2 text-sm text-foreground whitespace-pre-wrap">
-                                    {task.description || 'No description provided.'}
+                                <p className="mt-2 text-sm whitespace-pre-wrap text-foreground">
+                                    {task.description ||
+                                        'No description provided.'}
                                 </p>
                             </div>
                         </div>
@@ -207,7 +226,9 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                         <Card>
                             <CardHeader className="pb-3">
                                 <CardTitle className="flex items-center justify-between text-base">
-                                    <span>Subtasks ({task.subtasks?.length ?? 0})</span>
+                                    <span>
+                                        Subtasks ({task.subtasks?.length ?? 0})
+                                    </span>
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-3">
@@ -225,24 +246,36 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                                                     </span>
                                                     <span>{subtask.title}</span>
                                                 </div>
-                                                <span className="text-xs capitalize text-muted-foreground">
-                                                    {subtask.status?.name ?? 'Todo'}
+                                                <span className="text-xs text-muted-foreground capitalize">
+                                                    {subtask.status?.name ??
+                                                        'Todo'}
                                                 </span>
                                             </div>
                                         ))}
                                     </div>
                                 ) : (
-                                    <p className="text-xs text-muted-foreground">No subtasks yet.</p>
+                                    <p className="text-xs text-muted-foreground">
+                                        No subtasks yet.
+                                    </p>
                                 )}
 
-                                <form onSubmit={handleAddSubtask} className="flex gap-2 pt-2">
+                                <form
+                                    onSubmit={handleAddSubtask}
+                                    className="flex gap-2 pt-2"
+                                >
                                     <Input
                                         placeholder="Add a new subtask..."
                                         value={newSubtaskTitle}
-                                        onChange={(e) => setNewSubtaskTitle(e.target.value)}
+                                        onChange={(e) =>
+                                            setNewSubtaskTitle(e.target.value)
+                                        }
                                         className="h-8 text-xs"
                                     />
-                                    <Button type="submit" size="sm" className="h-8 text-xs">
+                                    <Button
+                                        type="submit"
+                                        size="sm"
+                                        className="h-8 text-xs"
+                                    >
                                         <Plus className="mr-1 h-3 w-3" /> Add
                                     </Button>
                                 </form>
@@ -253,13 +286,14 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                         <Card>
                             <CardHeader className="pb-3">
                                 <CardTitle className="flex items-center gap-2 text-base">
-                                    <MessageSquare className="h-4 w-4" /> Comments (
-                                    {task.comments?.length ?? 0})
+                                    <MessageSquare className="h-4 w-4" />{' '}
+                                    Comments ({task.comments?.length ?? 0})
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 <div className="space-y-3">
-                                    {task.comments && task.comments.length > 0 ? (
+                                    {task.comments &&
+                                    task.comments.length > 0 ? (
                                         task.comments.map((comment) => (
                                             <div
                                                 key={comment.id}
@@ -267,27 +301,40 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                                             >
                                                 <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
                                                     <span className="font-semibold text-foreground">
-                                                        {comment.user?.name ?? 'User'}
+                                                        {comment.user?.name ??
+                                                            'User'}
                                                     </span>
                                                     <span>
-                                                        {new Date(comment.created_at).toLocaleString()}
+                                                        {new Date(
+                                                            comment.created_at,
+                                                        ).toLocaleString()}
                                                     </span>
                                                 </div>
-                                                <p className="text-sm text-foreground whitespace-pre-wrap">
+                                                <p className="text-sm whitespace-pre-wrap text-foreground">
                                                     {comment.content}
                                                 </p>
                                             </div>
                                         ))
                                     ) : (
-                                        <p className="text-xs text-muted-foreground">No comments yet.</p>
+                                        <p className="text-xs text-muted-foreground">
+                                            No comments yet.
+                                        </p>
                                     )}
                                 </div>
 
-                                <form onSubmit={handleAddComment} className="flex gap-2 pt-2">
+                                <form
+                                    onSubmit={handleAddComment}
+                                    className="flex gap-2 pt-2"
+                                >
                                     <Input
                                         placeholder="Write a comment..."
                                         value={commentForm.data.content}
-                                        onChange={(e) => commentForm.setData('content', e.target.value)}
+                                        onChange={(e) =>
+                                            commentForm.setData(
+                                                'content',
+                                                e.target.value,
+                                            )
+                                        }
                                         className="text-sm"
                                     />
                                     <Button
@@ -306,7 +353,7 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                     <div className="space-y-6">
                         <Card>
                             <CardHeader className="pb-3">
-                                <CardTitle className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                                <CardTitle className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
                                     Attributes
                                 </CardTitle>
                             </CardHeader>
@@ -315,19 +362,34 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                                 <div className="space-y-1.5">
                                     <Label className="text-xs">Status</Label>
                                     <Select
-                                        value={task.status_id ? String(task.status_id) : ''}
-                                        onValueChange={(val) => handleUpdateField('status_id', Number(val))}
+                                        value={
+                                            task.status_id
+                                                ? String(task.status_id)
+                                                : ''
+                                        }
+                                        onValueChange={(val) =>
+                                            handleUpdateField(
+                                                'status_id',
+                                                Number(val),
+                                            )
+                                        }
                                     >
                                         <SelectTrigger className="w-full">
                                             <SelectValue placeholder="Select status" />
                                         </SelectTrigger>
                                         <SelectContent>
                                             {statuses.map((s) => (
-                                                <SelectItem key={s.id} value={String(s.id)}>
+                                                <SelectItem
+                                                    key={s.id}
+                                                    value={String(s.id)}
+                                                >
                                                     <div className="flex items-center gap-2">
                                                         <span
                                                             className="h-2 w-2 rounded-full"
-                                                            style={{ backgroundColor: s.color }}
+                                                            style={{
+                                                                backgroundColor:
+                                                                    s.color,
+                                                            }}
                                                         />
                                                         {s.name}
                                                     </div>
@@ -342,17 +404,32 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                                     <Label className="text-xs">Priority</Label>
                                     <Select
                                         value={task.priority}
-                                        onValueChange={(val) => handleUpdateField('priority', val as TaskPriority)}
+                                        onValueChange={(val) =>
+                                            handleUpdateField(
+                                                'priority',
+                                                val as TaskPriority,
+                                            )
+                                        }
                                     >
                                         <SelectTrigger className="w-full">
                                             <SelectValue placeholder="Select priority" />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="urgent">Urgent</SelectItem>
-                                            <SelectItem value="high">High</SelectItem>
-                                            <SelectItem value="medium">Medium</SelectItem>
-                                            <SelectItem value="low">Low</SelectItem>
-                                            <SelectItem value="none">None</SelectItem>
+                                            <SelectItem value="urgent">
+                                                Urgent
+                                            </SelectItem>
+                                            <SelectItem value="high">
+                                                High
+                                            </SelectItem>
+                                            <SelectItem value="medium">
+                                                Medium
+                                            </SelectItem>
+                                            <SelectItem value="low">
+                                                Low
+                                            </SelectItem>
+                                            <SelectItem value="none">
+                                                None
+                                            </SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
@@ -361,11 +438,17 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                                 <div className="space-y-1.5">
                                     <Label className="text-xs">Assignee</Label>
                                     <Select
-                                        value={task.assignee_id ? String(task.assignee_id) : 'unassigned'}
+                                        value={
+                                            task.assignee_id
+                                                ? String(task.assignee_id)
+                                                : 'unassigned'
+                                        }
                                         onValueChange={(val) =>
                                             handleUpdateField(
                                                 'assignee_id',
-                                                val === 'unassigned' ? null : Number(val),
+                                                val === 'unassigned'
+                                                    ? null
+                                                    : Number(val),
                                             )
                                         }
                                     >
@@ -373,9 +456,16 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                                             <SelectValue placeholder="Select assignee" />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="unassigned">Unassigned</SelectItem>
+                                            <SelectItem value="unassigned">
+                                                Unassigned
+                                            </SelectItem>
                                             {members.map((m) => (
-                                                <SelectItem key={m.id} value={String(m.user?.id ?? m.id)}>
+                                                <SelectItem
+                                                    key={m.id}
+                                                    value={String(
+                                                        m.user?.id ?? m.id,
+                                                    )}
+                                                >
                                                     {m.user?.name ?? 'Member'}
                                                 </SelectItem>
                                             ))}
@@ -385,10 +475,14 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
 
                                 {/* Reporter */}
                                 <div className="space-y-1.5 pt-2">
-                                    <Label className="text-xs text-muted-foreground">Reporter</Label>
+                                    <Label className="text-xs text-muted-foreground">
+                                        Reporter
+                                    </Label>
                                     <div className="flex items-center gap-2 text-sm font-medium">
                                         <UserCircle className="h-4 w-4 text-muted-foreground" />
-                                        <span>{task.reporter?.name ?? 'Admin'}</span>
+                                        <span>
+                                            {task.reporter?.name ?? 'Admin'}
+                                        </span>
                                     </div>
                                 </div>
                             </CardContent>
@@ -397,39 +491,49 @@ export default function TaskShow({ task, statuses = [], members = [] }: PageProp
                         {/* Time Tracking Card */}
                         <Card>
                             <CardHeader className="pb-3">
-                                <CardTitle className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                                <CardTitle className="flex items-center gap-2 text-sm font-semibold tracking-wider text-muted-foreground uppercase">
                                     <Clock className="h-4 w-4" /> Time Tracking
                                 </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-3">
                                 <div className="flex items-center justify-between">
-                                    <span className="text-xs text-muted-foreground">Total Logged:</span>
-                                    <span className="text-sm font-bold">{totalHours} hrs</span>
+                                    <span className="text-xs text-muted-foreground">
+                                        Total Logged:
+                                    </span>
+                                    <span className="text-sm font-bold">
+                                        {totalHours} hrs
+                                    </span>
                                 </div>
 
                                 {activeTimeEntry && (
                                     <div className="rounded-md border border-green-200 bg-green-50 p-2 text-xs text-green-800 dark:border-green-900/50 dark:bg-green-900/20 dark:text-green-300">
-                                        <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-green-500 mr-1.5" />
+                                        <span className="mr-1.5 inline-block h-2 w-2 animate-pulse rounded-full bg-green-500" />
                                         Timer currently running
                                     </div>
                                 )}
 
-                                {task.time_entries && task.time_entries.length > 0 && (
-                                    <div className="max-h-40 space-y-1.5 overflow-y-auto text-xs text-muted-foreground pt-2 border-t">
-                                        {task.time_entries.map((entry) => (
-                                            <div key={entry.id} className="flex justify-between">
-                                                <span>
-                                                    {new Date(entry.started_at).toLocaleDateString()}
-                                                </span>
-                                                <span className="font-mono">
-                                                    {entry.duration
-                                                        ? `${Math.round(entry.duration / 60)}m`
-                                                        : 'Running...'}
-                                                </span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
+                                {task.time_entries &&
+                                    task.time_entries.length > 0 && (
+                                        <div className="max-h-40 space-y-1.5 overflow-y-auto border-t pt-2 text-xs text-muted-foreground">
+                                            {task.time_entries.map((entry) => (
+                                                <div
+                                                    key={entry.id}
+                                                    className="flex justify-between"
+                                                >
+                                                    <span>
+                                                        {new Date(
+                                                            entry.started_at,
+                                                        ).toLocaleDateString()}
+                                                    </span>
+                                                    <span className="font-mono">
+                                                        {entry.duration
+                                                            ? `${Math.round(entry.duration / 60)}m`
+                                                            : 'Running...'}
+                                                    </span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
                             </CardContent>
                         </Card>
                     </div>

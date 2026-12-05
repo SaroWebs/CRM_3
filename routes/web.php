@@ -5,10 +5,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
-});
-
 Route::middleware(['auth', 'verified', 'active'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('dashboard', Admin\DashboardController::class)->name('dashboard');
 
@@ -23,6 +19,7 @@ Route::middleware(['auth', 'verified', 'active'])->prefix('admin')->name('admin.
 
     // Tasks
     Route::prefix('tasks')->name('tasks.')->group(function () {
+        Route::get('/', [Admin\TaskController::class, 'index'])->name('index');
         Route::post('/', [Admin\TaskController::class, 'store'])->name('store');
         Route::get('/{task}', [Admin\TaskController::class, 'show'])->name('show');
         Route::patch('/{task}', [Admin\TaskController::class, 'update'])->name('update');

@@ -46,7 +46,8 @@ interface PageProps {
 
 const statusBadgeColor: Record<string, string> = {
     active: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
-    on_leave: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+    on_leave:
+        'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
     terminated: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
     resigned: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
 };
@@ -86,7 +87,8 @@ export default function EmployeesIndex({
             '/admin/employees',
             {
                 search: searchTerm,
-                department_id: departmentId === 'all' ? undefined : departmentId,
+                department_id:
+                    departmentId === 'all' ? undefined : departmentId,
             },
             { preserveState: true, preserveScroll: true },
         );
@@ -110,9 +112,12 @@ export default function EmployeesIndex({
                 {/* Header */}
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight">Employees</h1>
+                        <h1 className="text-2xl font-bold tracking-tight">
+                            Employees
+                        </h1>
                         <p className="text-sm text-muted-foreground">
-                            Manage your team members and their employment profiles.
+                            Manage your team members and their employment
+                            profiles.
                         </p>
                     </div>
                     <Button onClick={() => setOpenModal(true)}>
@@ -122,7 +127,10 @@ export default function EmployeesIndex({
 
                 {/* Filters */}
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                    <form onSubmit={handleSearch} className="flex w-full max-w-sm items-center gap-2">
+                    <form
+                        onSubmit={handleSearch}
+                        className="flex w-full max-w-sm items-center gap-2"
+                    >
                         <Input
                             placeholder="Search by name, email, or code..."
                             value={searchTerm}
@@ -143,9 +151,14 @@ export default function EmployeesIndex({
                                 <SelectValue placeholder="Department" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="all">All Departments</SelectItem>
+                                <SelectItem value="all">
+                                    All Departments
+                                </SelectItem>
                                 {departments.map((dept) => (
-                                    <SelectItem key={dept.id} value={String(dept.id)}>
+                                    <SelectItem
+                                        key={dept.id}
+                                        value={String(dept.id)}
+                                    >
                                         {dept.name}
                                     </SelectItem>
                                 ))}
@@ -158,7 +171,8 @@ export default function EmployeesIndex({
                 <Card>
                     <CardHeader className="p-4 pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
-                            {employees.total} Total Employee{employees.total !== 1 ? 's' : ''}
+                            {employees.total} Total Employee
+                            {employees.total !== 1 ? 's' : ''}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
@@ -168,8 +182,12 @@ export default function EmployeesIndex({
                                     <tr>
                                         <th className="px-4 py-3">Code</th>
                                         <th className="px-4 py-3">Employee</th>
-                                        <th className="px-4 py-3">Department</th>
-                                        <th className="px-4 py-3">Designation</th>
+                                        <th className="px-4 py-3">
+                                            Department
+                                        </th>
+                                        <th className="px-4 py-3">
+                                            Designation
+                                        </th>
                                         <th className="px-4 py-3">Type</th>
                                         <th className="px-4 py-3">Status</th>
                                     </tr>
@@ -177,48 +195,69 @@ export default function EmployeesIndex({
                                 <tbody className="divide-y divide-border">
                                     {employees.data.length > 0 ? (
                                         employees.data.map((emp) => (
-                                            <tr key={emp.id} className="hover:bg-muted/30">
+                                            <tr
+                                                key={emp.id}
+                                                className="hover:bg-muted/30"
+                                            >
                                                 <td className="px-4 py-3 font-mono text-xs font-medium text-muted-foreground">
                                                     {emp.employee_code}
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     <div className="flex items-center gap-2.5">
                                                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                                                            {emp.user?.name?.charAt(0).toUpperCase() ?? 'U'}
+                                                            {emp.user?.name
+                                                                ?.charAt(0)
+                                                                .toUpperCase() ??
+                                                                'U'}
                                                         </div>
                                                         <div>
                                                             <div className="font-medium text-foreground">
                                                                 {emp.user?.name}
                                                             </div>
                                                             <div className="text-xs text-muted-foreground">
-                                                                {emp.user?.email}
+                                                                {
+                                                                    emp.user
+                                                                        ?.email
+                                                                }
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td className="px-4 py-3 text-sm">
-                                                    {emp.department?.name ?? '—'}
+                                                    {emp.department?.name ??
+                                                        '—'}
                                                 </td>
                                                 <td className="px-4 py-3 text-sm">
                                                     {emp.designation ?? '—'}
                                                 </td>
-                                                <td className="px-4 py-3 text-xs capitalize text-muted-foreground">
-                                                    {emp.employment_type?.replace('_', ' ')}
+                                                <td className="px-4 py-3 text-xs text-muted-foreground capitalize">
+                                                    {emp.employment_type?.replace(
+                                                        '_',
+                                                        ' ',
+                                                    )}
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     <span
                                                         className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-medium capitalize ${
-                                                            statusBadgeColor[emp.status] ?? ''
+                                                            statusBadgeColor[
+                                                                emp.status
+                                                            ] ?? ''
                                                         }`}
                                                     >
-                                                        {emp.status?.replace('_', ' ')}
+                                                        {emp.status?.replace(
+                                                            '_',
+                                                            ' ',
+                                                        )}
                                                     </span>
                                                 </td>
                                             </tr>
                                         ))
                                     ) : (
                                         <tr>
-                                            <td colSpan={6} className="py-12 text-center text-muted-foreground">
+                                            <td
+                                                colSpan={6}
+                                                className="py-12 text-center text-muted-foreground"
+                                            >
                                                 No employees found.
                                             </td>
                                         </tr>
@@ -243,25 +282,40 @@ export default function EmployeesIndex({
                     <form onSubmit={handleSubmit} className="space-y-4">
                         {users.length > 0 && (
                             <div className="space-y-1.5">
-                                <Label htmlFor="user_id">Link Existing User (Optional)</Label>
+                                <Label htmlFor="user_id">
+                                    Link Existing User (Optional)
+                                </Label>
                                 <Select
                                     value={data.user_id}
                                     onValueChange={(val) => {
-                                        setData('user_id', val === 'new' ? '' : val);
-                                        const selected = users.find((u) => String(u.id) === val);
+                                        setData(
+                                            'user_id',
+                                            val === 'new' ? '' : val,
+                                        );
+                                        const selected = users.find(
+                                            (u) => String(u.id) === val,
+                                        );
                                         if (selected) {
                                             setData('name', selected.name);
                                             setData('email', selected.email);
                                         }
                                     }}
                                 >
-                                    <SelectTrigger id="user_id" className="w-full">
+                                    <SelectTrigger
+                                        id="user_id"
+                                        className="w-full"
+                                    >
                                         <SelectValue placeholder="Select existing user or create new" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="new">-- Create New User --</SelectItem>
+                                        <SelectItem value="new">
+                                            -- Create New User --
+                                        </SelectItem>
                                         {users.map((u) => (
-                                            <SelectItem key={u.id} value={String(u.id)}>
+                                            <SelectItem
+                                                key={u.id}
+                                                value={String(u.id)}
+                                            >
                                                 {u.name} ({u.email})
                                             </SelectItem>
                                         ))}
@@ -276,11 +330,17 @@ export default function EmployeesIndex({
                                 <Input
                                     id="name"
                                     value={data.name}
-                                    onChange={(e) => setData('name', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('name', e.target.value)
+                                    }
                                     placeholder="John Doe"
                                     required
                                 />
-                                {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+                                {errors.name && (
+                                    <p className="text-xs text-destructive">
+                                        {errors.name}
+                                    </p>
+                                )}
                             </div>
 
                             <div className="space-y-1.5">
@@ -289,41 +349,63 @@ export default function EmployeesIndex({
                                     id="email"
                                     type="email"
                                     value={data.email}
-                                    onChange={(e) => setData('email', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('email', e.target.value)
+                                    }
                                     placeholder="john@company.com"
                                     required
                                 />
-                                {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+                                {errors.email && (
+                                    <p className="text-xs text-destructive">
+                                        {errors.email}
+                                    </p>
+                                )}
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-1.5">
-                                <Label htmlFor="employee_code">Employee Code</Label>
+                                <Label htmlFor="employee_code">
+                                    Employee Code
+                                </Label>
                                 <Input
                                     id="employee_code"
                                     value={data.employee_code}
-                                    onChange={(e) => setData('employee_code', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('employee_code', e.target.value)
+                                    }
                                     placeholder="EMP-001"
                                     required
                                 />
                                 {errors.employee_code && (
-                                    <p className="text-xs text-destructive">{errors.employee_code}</p>
+                                    <p className="text-xs text-destructive">
+                                        {errors.employee_code}
+                                    </p>
                                 )}
                             </div>
 
                             <div className="space-y-1.5">
-                                <Label htmlFor="department_id">Department</Label>
+                                <Label htmlFor="department_id">
+                                    Department
+                                </Label>
                                 <Select
                                     value={data.department_id}
-                                    onValueChange={(val) => setData('department_id', val)}
+                                    onValueChange={(val) =>
+                                        setData('department_id', val)
+                                    }
                                 >
-                                    <SelectTrigger id="department_id" className="w-full">
+                                    <SelectTrigger
+                                        id="department_id"
+                                        className="w-full"
+                                    >
                                         <SelectValue placeholder="Select Department" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {departments.map((dept) => (
-                                            <SelectItem key={dept.id} value={String(dept.id)}>
+                                            <SelectItem
+                                                key={dept.id}
+                                                value={String(dept.id)}
+                                            >
                                                 {dept.name}
                                             </SelectItem>
                                         ))}
@@ -338,25 +420,45 @@ export default function EmployeesIndex({
                                 <Input
                                     id="designation"
                                     value={data.designation}
-                                    onChange={(e) => setData('designation', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('designation', e.target.value)
+                                    }
                                     placeholder="Software Engineer"
                                 />
                             </div>
 
                             <div className="space-y-1.5">
-                                <Label htmlFor="employment_type">Employment Type</Label>
+                                <Label htmlFor="employment_type">
+                                    Employment Type
+                                </Label>
                                 <Select
                                     value={data.employment_type}
-                                    onValueChange={(val) => setData('employment_type', val as EmploymentType)}
+                                    onValueChange={(val) =>
+                                        setData(
+                                            'employment_type',
+                                            val as EmploymentType,
+                                        )
+                                    }
                                 >
-                                    <SelectTrigger id="employment_type" className="w-full">
+                                    <SelectTrigger
+                                        id="employment_type"
+                                        className="w-full"
+                                    >
                                         <SelectValue placeholder="Type" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="full_time">Full Time</SelectItem>
-                                        <SelectItem value="part_time">Part Time</SelectItem>
-                                        <SelectItem value="contract">Contract</SelectItem>
-                                        <SelectItem value="intern">Intern</SelectItem>
+                                        <SelectItem value="full_time">
+                                            Full Time
+                                        </SelectItem>
+                                        <SelectItem value="part_time">
+                                            Part Time
+                                        </SelectItem>
+                                        <SelectItem value="contract">
+                                            Contract
+                                        </SelectItem>
+                                        <SelectItem value="intern">
+                                            Intern
+                                        </SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -364,12 +466,16 @@ export default function EmployeesIndex({
 
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-1.5">
-                                <Label htmlFor="joining_date">Joining Date</Label>
+                                <Label htmlFor="joining_date">
+                                    Joining Date
+                                </Label>
                                 <Input
                                     type="date"
                                     id="joining_date"
                                     value={data.joining_date}
-                                    onChange={(e) => setData('joining_date', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('joining_date', e.target.value)
+                                    }
                                 />
                             </div>
 
@@ -379,14 +485,20 @@ export default function EmployeesIndex({
                                     type="number"
                                     id="salary_base"
                                     value={data.salary_base}
-                                    onChange={(e) => setData('salary_base', e.target.value)}
+                                    onChange={(e) =>
+                                        setData('salary_base', e.target.value)
+                                    }
                                     placeholder="50000"
                                 />
                             </div>
                         </div>
 
                         <DialogFooter className="pt-2">
-                            <Button type="button" variant="outline" onClick={() => setOpenModal(false)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setOpenModal(false)}
+                            >
                                 Cancel
                             </Button>
                             <Button type="submit" disabled={processing}>

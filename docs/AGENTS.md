@@ -1,6 +1,7 @@
 # Available Agents and Skills for CRM Dashboard Project
 
 ## Built-in Agent Types
+
 - **claude**: Catch-all agent for general tasks (default when no specific type matches)
 - **claude-code-guide**: For questions about Claude Code features, hooks, slash commands, MCP servers, settings, IDE integrations, and keyboard shortcuts
 - **explore**: Fast read-only search agent for locating code, files, symbols, or keywords across the codebase
@@ -9,6 +10,7 @@
 - **statusline-setup**: For configuring the Claude Code status line setting
 
 ## Project-Specific Skills
+
 - **graphify**: any input (code, docs, papers, images) → knowledge graph → clustered communities → HTML + JSON + audit report. Provides persistent graph with god nodes, community detection, and BFS/DFS query tools. Trigger: `/graphify`
 - **dataviz**: Use before creating ANY chart, graph, plot, dashboard, or data visualization. Produces accessible, consistent visualizations using brand-neutral placeholder palette you swap for your own. Teaches design-system-agnostic method with color formula, mark specs, and interaction rules.
 - **artifact-design**: Design guidance and fundamentals for Artifacts. Must load before writing any artifact, including Markdown ones.
@@ -26,12 +28,14 @@
 - **security-review**: Complete a security review of pending changes on the current branch
 
 ## How to Use Agents
+
 - Invoke with: `Agent({ subagent_type: "agent-type", ... })`
 - Fork yourself with: `Agent({ subagent_type: "fork", ... })`
 - List available agents: `ListAgents()`
 - Send messages to running agents: `SendMessage({ to: "<agent-name>", message: "..." })`
 
 ## Workflows
+
 - Use `/workflows` to watch live progress of multi-agent orchestration
 - Workflows run in background with task notifications
 - Keep workflows under 10 agents (medium size guideline)

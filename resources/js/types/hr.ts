@@ -2,9 +2,18 @@ import type { User as AuthUser } from './auth';
 
 export type EmploymentType = 'full_time' | 'part_time' | 'contract' | 'intern';
 export type EmployeeStatus = 'active' | 'on_leave' | 'terminated' | 'resigned';
-export type AttendanceStatus = 'present' | 'absent' | 'half_day' | 'late' | 'on_leave';
+export type AttendanceStatus =
+    | 'present'
+    | 'absent'
+    | 'half_day'
+    | 'late'
+    | 'on_leave';
 export type AttendanceMode = 'office' | 'remote' | 'field';
-export type LeaveRequestStatus = 'pending' | 'approved' | 'rejected' | 'cancelled';
+export type LeaveRequestStatus =
+    | 'pending'
+    | 'approved'
+    | 'rejected'
+    | 'cancelled';
 
 export interface Department {
     id: number;
